@@ -41,7 +41,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
       localStorage.setItem('tempo-host',url)
       if(explicit)localStorage.removeItem('tempo-guest')
      }catch{}
-     location.replace(url+(params.get('coach')==='analyse'?'/?parties':auto?'/?seance&auto':'/?seance'))
+     location.replace(url+(params.get('coach')==='blitz'?'/?parties=blitz':params.get('coach')==='analyse'?'/?parties':auto?'/?seance&auto':'/?seance'))
      return
     }catch{}
    }
@@ -2849,6 +2849,15 @@ html:is([data-board="1"],[data-board="2"]) :is(.proofBoard button.green:not(.pla
 .studio .clubProfile details code{display:block;color:#ffb5c1;margin:10px auto;font-size:16px}
 .studio .recap button{display:flex;flex-direction:column;align-items:flex-start;background:#ffffff09;color:#fff;gap:3px;width:100%;margin:7px 0;padding:10px 12px;border-radius:12px;min-height:44px;font-size:14px;text-align:left}
 .studio .recap button span{font-size:13px;color:#ffb1ba}
+.studio .gameLibrary .timeFilters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.studio .timeFilters button{min-height:44px;background:#1f1f25;padding:6px 13px;border-radius:12px;font-size:14px;color:#dfdfe5}
+.studio .timeFilters button[aria-pressed=true]{background:#532030;color:#ffdee2;box-shadow:inset 0 0 0 1px #ff708780}
+.studio .gameLibrary[data-filter]{display:flex;flex-direction:column}
+.studio .gameLibrary[data-filter] form{order:1}
+.studio .gameLibrary .myGames h2{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.studio .gameLibrary .myGames button span{font-size:16px;font-weight:700}
+.studio .gameLibrary .myGames button small{margin-top:2px;font-weight:500;line-height:1.35}
+@media(max-width:370px){.studio .timeFilters button{padding-inline:10px;font-size:13px}}
 
 dialog.studio.page4{padding-top:64px}
 dialog.studio #studioHeader{gap:12px;padding:0 var(--edge);height:64px;justify-content:space-between}
