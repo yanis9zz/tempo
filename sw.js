@@ -1,12 +1,12 @@
 // Cache only the anonymous, standalone document. Never cache tunnels, accounts or API calls.
 const home=new URL('./',self.location.href).href
-const bucket='tempo-public-v1'
+const bucket='tempo-public-v2'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(bucket)
  await cache.add(new Request(home,{cache:'reload'}))
  await self.skipWaiting()
 })()))
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
+self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.delete('tempo-public-v1'),self.clients.claim()])))
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url)
  if(req.mode!=='navigate'||req.method!=='GET'||u.origin+u.pathname!==home)return
